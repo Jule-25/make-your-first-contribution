@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Blog Post</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Quill CSS -->
+  <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 p-6">
+
+  <div class="max-w-4xl mx-auto bg-white shadow rounded-lg p-6 space-y-6">
+    
+    <!-- Post Title -->
+    <div>
+      <label class="block text-lg font-semibold mb-2">Post Title</label>
+      <input 
+        id="post-title"
+        type="text" 
+        value="How to Make Your First Contribution on GitHub"
+        class="w-full border-b-2 border-gray-300 text-xl font-semibold focus:outline-none focus:border-orange-500"
+      >
+    </div>
+
+    <!-- Featured Image -->
+    <div>
+      <label class="block text-lg font-semibold mb-2">Featured Image</label>
+      <input type="file" id="featured-image" class="block w-full text-sm text-gray-600">
+    </div>
+
+    <!-- Quill Editor -->
+    <div>
+      <label class="block text-lg font-semibold mb-2">Post Content</label>
+      <div id="editor" class="h-72"></div>
+    </div>
+
+    <!-- Save Button -->
+    <button 
+      onclick="savePost()" 
+      class="px-6 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600">
+      Save Post
+    </button>
+  </div>
+
+  <!-- Quill JS -->
+  <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+  <script>
+    // Initialize Quill with toolbar
+    const quill = new Quill('#editor', {
+      theme: 'snow',
+      modules: {
+        toolbar: [
+          [{ header: [1, 2, false] }],
+          ['bold', 'italic', 'underline', 'strike'],
+          [{ list: 'ordered'}, { list: 'bullet' }],
+          ['blockquote', 'code-block'],
+          ['link', 'image'],
+          ['clean']
+        ]
+      }
+    });
+
+    // Pre-fill with a sample blog draft
+    quill.root.innerHTML = `
+      <p>Contributing to open source might feel intimidating at first, but it’s one of the best ways to grow as a developer 🚀</p>
+      <h2>1. Fork the Repository</h2>
+      <p>Go to the GitHub project you want to contribute to and click <strong>Fork</strong>.</p>
+      <h2>2. Clone the Repository</h2>
+      <p>Clone it to your machine using <code>git clone &lt;repo-url&gt;</code>.</p>
+      <h2>3. Create a New Branch</h2>
+      <p>It’s always a good practice to work in a new branch: <code>git checkout -b my-first-contribution</code>.</p>
+      <h2>4. Make Your Changes</h2>
+      <p>Edit the files, fix bugs, or add features ✨</p>
+      <h2>5. Commit and Push</h2>
+      <p>Commit your changes with a meaningful message and push them.</p>
+      <h2>6. Open a Pull Request</h2>
+      <p>Go to GitHub and open a pull request from your fork to the original repository. 🎉</p>
+    `;
+
+    // Save post
+    function savePost() {
+      const title = document.getElementById("post-title").value;
+      const content = quill.root.innerHTML;
+
+      console.log("Blog Title:", title);
+      console.log("Blog Content:", content);
+
+      alert("✅ Blog post saved! (Check the console for content)");
+    }
+  </script>
+</body>
+</html>
